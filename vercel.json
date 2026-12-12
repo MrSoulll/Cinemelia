@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "functions": {
+    "api/melia.js": {
+      "maxDuration": 40
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/movies/:id/images",
+      "destination": "/api/tmdb?movieRoute=:id/images"
+    },
+    {
+      "source": "/api/movies/:route",
+      "destination": "/api/tmdb?movieRoute=:route"
+    }
+  ]
+}
