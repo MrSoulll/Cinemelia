@@ -1,0 +1,250 @@
+/* Film kartlarının yerleşimi */
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+
+/* Film kartı */
+
+.movie-card {
+  min-width: 0;
+  transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Film afişi */
+
+.movie-poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.movie-card:hover .movie-poster img {
+  transform: scale(1.05);
+}
+
+/* Favori butonu */
+
+.movie-favorite {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: 0.25s ease;
+  z-index: 2;
+}
+
+.movie-favorite:hover {
+  color: var(--primary-light);
+  transform: scale(1.1);
+}
+
+/* Film favorilere eklendiğinde */
+
+.movie-favorite.selected {
+  color: var(--primary-light);
+}
+
+.movie-favorite.selected svg {
+  fill: var(--primary);
+  stroke: var(--primary-light);
+}
+
+/* Film bilgileri */
+
+.movie-information {
+  padding: 12px 2px;
+}
+
+.movie-information h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Film yılı ve puanı */
+
+.movie-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* Sarı film puanı ve yıldız */
+
+.movie-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--rating);
+}
+
+/* Afiş bulunamadığında */
+
+.movie-no-poster {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+}
+
+/* Favori listesi boş olduğunda */
+
+.favorites-empty {
+  color: var(--text-secondary);
+  padding: 30px 0;
+}
+
+/* Tıklanabilir film afişi */
+
+.movie-poster-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Tıklanabilir film adı */
+
+.movie-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.movie-title-link:hover {
+  color: var(--primary-light);
+}
+
+/* Tablet uyumluluğu */
+
+@media (max-width: 1024px) {
+  .movie-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .movie-information h3 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 600px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .movie-poster {
+    border-radius: 12px;
+  }
+
+  .movie-information {
+    padding: 10px 2px;
+  }
+
+  .movie-information h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .movie-meta {
+    font-size: 12px;
+  }
+
+  .movie-favorite {
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  .movie-favorite svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Çok küçük telefon ekranları */
+
+@media (max-width: 360px) {
+  .movie-grid {
+    gap: 10px;
+  }
+
+  .movie-information h3 {
+    font-size: 13px;
+  }
+
+  .movie-meta {
+    font-size: 11px;
+  }
+}
+
+/* Dokunmatik ekranlarda hover efektleri */
+
+@media (hover: none) {
+  .movie-card:hover {
+    transform: none;
+  }
+
+  .movie-card:hover .movie-poster img {
+    transform: none;
+  }
+
+  .movie-favorite:hover {
+    transform: none;
+  }
+}
+
+/* Hareket hassasiyeti */
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-card,
+  .movie-poster img,
+  .movie-favorite {
+    transition: none;
+  }
+}

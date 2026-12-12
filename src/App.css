@@ -1,0 +1,207 @@
+.app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Film bölümlerinin yerleşimi */
+
+.placeholder-section {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 32px 4%;
+  scroll-margin-top: 110px;
+}
+
+/* Film bölümlerinin başlıkları */
+
+.placeholder-section h2 {
+  font-size: 26px;
+  font-weight: 600;
+  border-left: 4px solid var(--primary);
+  padding-left: 15px;
+  margin: 0 0 24px;
+}
+
+/* Tıklanabilir film başlığı */
+
+.section-title-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Sağ taraftaki küçük ok */
+
+.section-title-link svg {
+  color: var(--primary);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.section-title-link:hover svg {
+  transform: translateX(3px);
+  color: var(--primary-hover);
+}
+
+/* Ana sayfaya dönüş */
+
+.section-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  text-decoration: none;
+  margin-bottom: 24px;
+  transition: color 0.25s ease;
+}
+
+.section-back:hover {
+  color: var(--primary-hover);
+}
+
+/* Arşivdeki film sayısı */
+
+.archive-count {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+/* Daha fazla göster butonu */
+
+.archive-more {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.archive-more button {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  padding: 14px 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.archive-more button:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--background);
+}
+
+.archive-more button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+/* Tablet uyumluluğu */
+
+@media (max-width: 1390px) {
+  .placeholder-section {
+    scroll-margin-top: 160px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .placeholder-section {
+    padding: 26px 4%;
+  }
+
+  .placeholder-section h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 600px) {
+  .placeholder-section {
+    padding: 22px 4%;
+    scroll-margin-top: 145px;
+  }
+
+  /* Bölüm başlıkları */
+
+  .placeholder-section h2 {
+    font-size: 20px;
+    padding-left: 10px;
+    margin-bottom: 16px;
+    border-left-width: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .section-title-link {
+    gap: 8px;
+  }
+
+  .section-title-link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Ana sayfaya dönüş */
+
+  .section-back {
+    font-size: 13px;
+    margin-bottom: 18px;
+    color: var(--primary-light);
+  }
+
+  /* Arşivdeki film sayısı */
+
+  .archive-count {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  /* Daha fazla göster butonu */
+
+  .archive-more {
+    margin: 26px 0;
+  }
+
+  .archive-more button {
+    width: 100%;
+    max-width: 320px;
+    min-height: 46px;
+    padding: 12px 20px;
+    font-size: 14px;
+    color: var(--primary-light);
+  }
+
+  .archive-more button:hover:not(:disabled) {
+    color: var(--primary-text);
+  }
+}
+
+/* Çok küçük telefon ekranları */
+
+@media (max-width: 360px) {
+  .placeholder-section h2 {
+    font-size: 18px;
+  }
+
+  .placeholder-section {
+    padding: 18px 4%;
+  }
+}
+
+/* Hareket hassasiyeti */
+
+@media (prefers-reduced-motion: reduce) {
+  .section-title-link svg,
+  .section-back,
+  .archive-more button {
+    transition: none;
+  }
+}

@@ -1,0 +1,665 @@
+/* Ana navigasyon çubuğu */
+
+.navbar {
+  width: 100%;
+  min-height: 76px;
+  padding: 6px 4% 6px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background-color: rgba(9, 9, 11, 0.96);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+}
+
+/* Cinemelia marka yazısı */
+
+.navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: 34px;
+  letter-spacing: -3px;
+  flex-shrink: 0;
+}
+
+.navbar .brand-text span {
+  color: var(--primary);
+}
+
+/* Cinemelia logo simgesi */
+
+.navbar .navbar-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  margin-right: -10px;
+}
+
+.brand-text {
+  white-space: nowrap;
+}
+
+/* Navigasyon menüsü */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 24px;
+  color: #d4d4d8;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--primary-light);
+  background-color: var(--primary-soft);
+}
+
+/* Arama kutusu */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 280px;
+  padding: 11px 16px;
+  border-radius: 30px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: 0.25s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--primary);
+}
+
+.search-box svg {
+  flex-shrink: 0;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: #71717a;
+}
+
+/* Tablet uyumluluğu */
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 6px 12px 6px 4px;
+    gap: 10px;
+  }
+
+  .navbar .navbar-brand {
+    font-size: 28px;
+    letter-spacing: -2.4px;
+  }
+
+  .navbar .navbar-logo {
+    width: 44px;
+    height: 44px;
+    margin-right: -6px;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .nav-link {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .nav-links {
+    gap: 4px;
+  }
+}
+
+/* Navbar sağ bölümü */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Melia AI asistanı */
+
+.melia-ai-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* Robot kafa görseli */
+
+.melia-ai-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  transition: 0.3s ease;
+}
+
+/* Melia AI marka yazısı */
+
+.melia-ai-text {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+
+.melia-ai-text span {
+  color: var(--primary-light);
+  margin-left: 4px;
+}
+
+/* Melia AI hover animasyonu */
+
+.melia-ai-trigger:hover {
+  background: rgba(var(--primary-rgb), 0.06);
+  border-color: rgba(var(--primary-rgb), 0.20);
+}
+
+.melia-ai-trigger:hover .melia-ai-icon {
+  transform: translateY(-3px) scale(1.08);
+  filter: drop-shadow(
+    0 0 8px rgba(var(--primary-rgb), 0.50)
+  );
+}
+
+.melia-ai-trigger:active {
+  transform: scale(0.95);
+}
+
+.melia-ai-trigger:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 600px) {
+  .navbar-actions {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .melia-ai-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .melia-ai-text {
+    display: none;
+  }
+
+  .melia-ai-trigger {
+    padding: 4px;
+  }
+}
+
+/* Cinemelia marka adı ve sloganı */
+
+.brand-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.brand-identity .brand-text {
+  line-height: 1;
+}
+
+/* Beyond the Screen sloganı */
+
+.brand-slogan {
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--primary-slogan);
+  white-space: nowrap;
+  margin-left: 10px;
+}
+/* Film arama alanı */
+
+.search-area {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Açılır arama sonuçları */
+
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 360px;
+  max-height: 480px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  animation: searchDropdownFade 0.2s ease;
+}
+
+/* Arama sonuçları başlığı */
+
+.search-dropdown-header {
+  padding: 16px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Film arama kartı */
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: var(--primary-soft);
+}
+
+/* Film afişi */
+
+.search-result-poster {
+  width: 44px;
+  height: 66px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--background);
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+}
+
+.search-result-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Film bilgileri */
+
+.search-result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-result-info h3 {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-result:hover h3 {
+  color: var(--primary-light);
+}
+
+/* Film yılı ve puanı */
+
+.search-result-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Sarı puan yıldızı */
+
+.search-result-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--rating);
+}
+
+/* Film detayına geçiş oku */
+
+.search-result-arrow {
+  flex-shrink: 0;
+  color: var(--primary-light);
+  transition: transform 0.2s ease;
+}
+
+.search-result:hover .search-result-arrow {
+  transform: translateX(3px);
+}
+
+/* Yükleme, hata ve boş sonuç mesajları */
+
+.search-status {
+  padding: 26px 16px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Tüm sonuçları gör bağlantısı */
+
+.search-view-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--primary-light);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.search-view-all:hover {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+/* Arama sonuçları kaydırma çubuğu */
+
+.search-dropdown {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--surface);
+}
+
+/* Açılma animasyonu */
+
+@keyframes searchDropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 600px) {
+  .search-area {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-area .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-dropdown {
+    position: fixed;
+    top: 70px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 65vh;
+  }
+}
+
+/* Hareket hassasiyeti */
+
+@media (prefers-reduced-motion: reduce) {
+  .search-dropdown {
+    animation: none;
+  }
+
+  .search-result,
+  .search-result-arrow,
+  .search-view-all {
+    transition: none;
+  }
+}
+.search-clear {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(65, 53, 145, 0.16);
+  color: #9387DF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: 0.25s ease;
+  padding: 0;
+}
+
+.search-clear:hover {
+  background: rgba(65, 53, 145, 0.28);
+  color: #B5AAFF;
+  transform: scale(1.06);
+}
+
+.search-clear:active {
+  transform: scale(0.94);
+}
+/* Masaüstünde mobil menüyü gizle */
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+/* Tablet ve dar ekran uyumluluğu */
+
+@media (max-width: 1390px) {
+
+  .navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "brand ai menu"
+      "search search search";
+    gap: 12px;
+    padding: 10px 4%;
+  }
+
+  .navbar .navbar-brand {
+    grid-area: brand;
+    justify-self: start;
+  }
+
+  .navbar-actions {
+    display: contents;
+  }
+
+  .navbar .search-area {
+    grid-area: search;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .navbar .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .navbar .melia-ai-trigger {
+    grid-area: ai;
+  }
+
+  /* Hamburger menü butonu */
+
+  .mobile-menu-toggle {
+    grid-area: menu;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    color: var(--primary-light);
+    transition: 0.25s ease;
+  }
+
+  .mobile-menu-toggle:hover {
+    background: var(--primary-soft);
+  }
+
+  .mobile-menu-toggle:focus-visible {
+    outline: 2px solid var(--primary-light);
+  }
+
+  /* Açılır navigasyon menüsü */
+
+  .navbar .nav-links {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 10px;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .navbar .nav-links.mobile-open {
+    display: flex;
+  }
+
+  .navbar .nav-link {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  /* Arama sonuçlarının ekran dışına taşmasını engelle */
+
+  .navbar .search-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: min(480px, 55dvh);
+  }
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 600px) {
+
+  .navbar {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .navbar .navbar-brand {
+    font-size: 28px;
+    letter-spacing: -2.4px;
+  }
+
+  .navbar .navbar-logo {
+    width: 48px;
+    height: 48px;
+    margin-right: -6px;
+  }
+
+  .navbar .brand-slogan {
+    font-size: 6px;
+    letter-spacing: 1.5px;
+  }
+
+  .navbar .melia-ai-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .navbar .melia-ai-text {
+    display: none;
+  }
+
+  .navbar .search-box {
+    padding: 12px 15px;
+  }
+
+  .navbar .search-box input {
+    font-size: 16px;
+  }
+}

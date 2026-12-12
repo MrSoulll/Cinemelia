@@ -1,0 +1,693 @@
+/* Melia AI sohbet penceresi */
+
+.melia-panel {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 420px;
+  height: 620px;
+  max-height: calc(100dvh - 110px);
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  z-index: 1000;
+  animation: meliaOpen 0.3s ease;
+}
+
+/* Sohbet başlığı */
+
+.melia-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.melia-header-logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.melia-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.melia-header-info h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+
+.melia-header-info h2 span {
+  color: var(--primary-light);
+  margin-left: 4px;
+}
+
+.melia-header-info p {
+  color: var(--text-secondary);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* Kapatma ve yeni sohbet butonları */
+
+.melia-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.melia-icon-button:hover {
+  color: var(--primary-light);
+  background: var(--primary-soft);
+}
+
+/* Sohbet içerik alanı */
+
+.melia-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) transparent;
+}
+
+/* Karşılama ekranı */
+
+.melia-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.melia-welcome-logo {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  margin-bottom: 18px;
+}
+
+.melia-welcome h2 {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  margin-bottom: 12px;
+}
+
+.melia-welcome p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 310px;
+}
+
+/* Hazır soru önerileri */
+
+.melia-suggestions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: 26px;
+}
+
+.melia-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.melia-suggestion svg {
+  flex-shrink: 0;
+  color: var(--primary-light);
+}
+
+.melia-suggestion:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* Sohbet mesajları */
+
+.melia-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.melia-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.melia-message-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.melia-message-text {
+  max-width: 85%;
+  padding: 12px 15px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: meliaMessageFade 0.25s ease;
+}
+
+/* Kullanıcı mesajı */
+
+.melia-message.user {
+  justify-content: flex-end;
+}
+
+.melia-message.user .melia-message-text {
+  background: var(--primary);
+  color: var(--primary-text);
+  border-bottom-right-radius: 4px;
+}
+
+/* Yapay zekâ mesajı */
+
+.melia-message.assistant .melia-message-text {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+/* Mesaj yazma bölümü */
+
+.melia-bottom {
+  padding: 14px 16px 12px;
+  background: var(--background);
+  border-top: 1px solid var(--border);
+}
+
+.melia-input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px 8px 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: 0.25s ease;
+}
+
+.melia-input-box:focus-within {
+  border-color: var(--primary-light);
+}
+
+.melia-input-box input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.melia-input-box input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Mesaj gönderme butonu */
+
+.melia-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: var(--primary);
+  color: var(--primary-text);
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.melia-send:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: scale(1.05);
+}
+
+.melia-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Alt bilgilendirme yazısı */
+
+.melia-disclaimer {
+  color: #71717a;
+  font-size: 10px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* Açılma animasyonu */
+
+@keyframes meliaOpen {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mesaj animasyonu */
+
+@keyframes meliaMessageFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Klavye erişilebilirliği */
+
+.melia-panel button:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 600px) {
+  .melia-panel {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100% - 24px);
+    height: 75dvh;
+    max-height: calc(100dvh - 24px);
+    border-radius: 18px;
+  }
+
+  .melia-welcome h2 {
+    font-size: 21px;
+  }
+}
+
+/* Hareket hassasiyeti */
+
+@media (prefers-reduced-motion: reduce) {
+  .melia-panel,
+  .melia-message-text {
+    animation: none;
+  }
+
+  .melia-panel button {
+    transition: none;
+  }
+}
+/* Başlık ve robot yan yana */
+
+.melia-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.melia-title-row h2 {
+  margin: 0;
+}
+
+/* Hareketli robot */
+
+.melia-inline-robot {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(var(--primary-rgb), 0.35));
+  animation: meliaRobotFloat 2.8s ease-in-out infinite;
+}
+
+/* Robot hafif yukarı aşağı oynasın */
+
+@keyframes meliaRobotFloat {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  25% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  75% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+/* Mobilde biraz küçülsün */
+
+@media (max-width: 600px) {
+  .melia-inline-robot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .melia-title-row {
+    gap: 10px;
+  }
+}
+/* Melia AI düşünme animasyonu */
+
+.melia-thinking-robot {
+  animation: meliaRobotFloat 2.5s ease-in-out infinite;
+}
+
+.melia-thinking {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+}
+
+.melia-thinking-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Hareketli üç nokta */
+
+.melia-thinking-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.melia-thinking-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  animation: meliaDotBounce 1.2s ease-in-out infinite;
+}
+
+.melia-thinking-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.melia-thinking-dots span:nth-child(3) {
+  animation-delay: 0.30s;
+}
+
+@keyframes meliaDotBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* API hata mesajı */
+
+.melia-error {
+  margin-top: 16px;
+  padding: 12px 15px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  color: var(--primary-slogan);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .melia-thinking-robot,
+  .melia-inline-robot,
+  .melia-thinking-dots span {
+    animation: none;
+  }
+}
+/* Yapay zekâ film isimleri */
+
+.melia-film-name {
+  color: var(--primary-light);
+  font-weight: 600;
+}
+/* Gelişmiş mobil Melia AI tasarımı */
+
+@media (max-width: 600px) {
+
+  /* Tam ekran sohbet penceresi */
+
+  .melia-panel {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Sohbet başlığı */
+
+  .melia-header {
+    flex-shrink: 0;
+    gap: 10px;
+    padding: 12px 14px;
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+
+  .melia-header-logo {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .melia-header-info h2 {
+    font-size: 19px;
+  }
+
+  .melia-header-info p {
+    font-size: 11px;
+  }
+
+  /* Kapatma ve yeni sohbet butonları */
+
+  .melia-icon-button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  /* Mesaj alanı */
+
+  .melia-messages {
+    padding: 20px 14px;
+    overscroll-behavior: contain;
+  }
+
+  /* Karşılama ekranı */
+
+  .melia-welcome {
+    padding: 24px 0;
+  }
+
+  .melia-welcome h2 {
+    font-size: 21px;
+  }
+
+  .melia-welcome p {
+    font-size: 13px;
+    max-width: 100%;
+  }
+
+  .melia-inline-robot {
+    width: 46px;
+    height: 46px;
+  }
+
+  .melia-title-row {
+    gap: 8px;
+  }
+
+  /* Hazır soru önerileri */
+
+  .melia-suggestions {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .melia-suggestion {
+    min-height: 50px;
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  /* Sohbet mesajları */
+
+  .melia-chat {
+    gap: 16px;
+  }
+
+  .melia-message {
+    gap: 8px;
+  }
+
+  .melia-message-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .melia-message-text {
+    min-width: 0;
+    max-width: 85%;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Mesaj yazma alanı */
+
+  .melia-bottom {
+    flex-shrink: 0;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .melia-input-box {
+    gap: 8px;
+    padding: 7px 8px 7px 14px;
+    border-radius: 14px;
+  }
+
+  .melia-input-box input {
+    font-size: 16px;
+  }
+
+  /* Mesaj gönderme butonu */
+
+  .melia-send {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+  }
+
+  .melia-disclaimer {
+    font-size: 10px;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* Düşünme animasyonu */
+
+  .melia-thinking {
+    min-width: 0;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .melia-thinking-label {
+    font-size: 12px;
+  }
+
+  /* Hata mesajı */
+
+  .melia-error {
+    font-size: 12px;
+    padding: 12px;
+  }
+}
+
+/* Çok küçük telefon ekranları */
+
+@media (max-width: 360px) {
+  .melia-header {
+    gap: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .melia-welcome h2 {
+    font-size: 18px;
+  }
+
+  .melia-inline-robot {
+    width: 38px;
+    height: 38px;
+  }
+
+  .melia-message-text {
+    font-size: 13px;
+  }
+}
+
+/* Dokunmatik ekranlarda hover efektleri */
+
+@media (hover: none) {
+  .melia-suggestion:hover,
+  .melia-send:hover:not(:disabled) {
+    transform: none;
+  }
+}
