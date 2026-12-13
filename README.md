@@ -312,7 +312,7 @@ Developed by **Ermelia** | 2026
 ---
 
 ## Proje Ekran Görüntüleri
-<img width="455" height="671" alt="Ekran görüntüsü 2026-12-13 152528" src="https://github.com/user-attachments/assets/9ca86b98-836f-4afa-813d-f5526797c4e6" />
+<img width="455" height="671" alt="Ekran görüntüsü 2026-12-13 152528" src="https://github.com/user-attachments/assets/e8bbe937-cf22-48d6-b0a7-75a9f05c0445" />
 
 
 
