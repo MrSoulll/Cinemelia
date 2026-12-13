@@ -313,6 +313,21 @@ Developed by **Ermelia** | 2026
 
 ## Proje Ekran Görüntüleri
 
+### Ana Sayfa
+
+![Ana Sayfa](screenshots/homepage.png)
+
+### Yakında Vizyonda
+
+![Yakında Vizyonda](screenshots/upcoming.png)
+
+### Melia AI
+
+<img src="screenshots/melia-ai.png" width="400">
+
+### Anlık Film Arama Sistemi
+
+<img src="screenshots/search.png" width="400">
 
 
 
