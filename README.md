@@ -6,7 +6,7 @@ Cinemelia, sinema tutkunlarının yeni filmler keşfedebildiği, film detayları
 
 **Geliştirici:** Eren Soyer — Ermelia
 
-**Canlı Demo:** [Cinemelia](CANLI_SITE_ADRESI)
+**Canlı Demo:** [Cinemelia]([CANLI_SITE_ADRESI](https://cinemelia-2azmkuoua-ermelia.vercel.app/))
 
 ---
 
